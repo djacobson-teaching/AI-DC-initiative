@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI Literacy and Digital Citizenship Initiative</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a planning document for the Teaching and Learning team, calm and exact
+   IDEA the district's wall planning chart, with a binder of tabs behind it
+   PICTURE the roadmap itself, every item clickable, connected work highlighted, a live today line
+   COLOUR white ground, YUHSD purple leads, olive and gold support, brick marks the selection
+   TYPE Encode Sans Semi Condensed (echoes the logo lettering) + Source Sans 3
+   LAYOUT laptop: tabs, then roadmap left and detail right; 720px: stacked; phone: phases as lists */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17151d);--ink:light-dark(#232323,#ecebf0);--muted:light-dark(#5e5b66,#a9a6b4);--line:light-dark(#dcd8e5,#3d3949);--soft:light-dark(#f6f4fa,#211e29);--purple:light-dark(#55497b,#b3a8e3);--fill:light-dark(#55497b,#5f5296);--olive:light-dark(#6c733a,#b3bb78);--gold:#e6ac4c;--brick:light-dark(#8b4131,#e0917f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+body[data-mode=light]{color-scheme:light}
+body[data-mode=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Encode Sans Semi Condensed","Arial Narrow",sans-serif;letter-spacing:-.01em;margin:0;line-height:1.1}
+button,input{font:inherit;color:inherit}
+a{color:var(--purple)}
+.wrap{max-width:1440px;margin:0 auto;padding:0 max(4vw,16px)}
+.stripe{display:grid;grid-template-columns:repeat(4,1fr);height:6px}
+.stripe span:nth-child(1){background:#55497b}
+.stripe span:nth-child(2){background:#6c733a}
+.stripe span:nth-child(3){background:#e6ac4c}
+.stripe span:nth-child(4){background:#8b4131}
+header{padding:26px 0 18px;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;position:relative}
+.theme{position:absolute;top:22px;right:0;display:inline-flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--muted);border-radius:6px;padding:8px 12px;min-height:44px;cursor:pointer;font-weight:600;font-size:14px;color:var(--ink)}
+.theme:hover{border-color:var(--purple);color:var(--purple)}
+.theme svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+header > div{padding-right:150px}
+.logo{width:100px;height:auto;display:block;background:#fff;border-radius:6px;padding:4px}
+header h1{font-size:clamp(30px,4vw,44px);color:var(--purple);font-weight:700}
+.lede{margin:8px 0 0;font-size:18px;max-width:68ch}
+.meta{margin:6px 0 0;color:var(--muted);font-size:14px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:28px;overflow-x:auto}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:12px 0 9px;min-height:48px;cursor:pointer;font-weight:600;font-size:16px;color:var(--muted);white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--purple)}
+.tabs button:hover{color:var(--ink)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--brick);outline-offset:2px}
+.view{padding:26px 0 36px;scroll-margin-top:60px}
+.view[hidden]{display:none}
+.dates{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:30px}
+.date{flex:1 0 150px;scroll-snap-align:start;padding:0 16px 0 0;margin-right:16px;border-right:1px solid var(--line)}
+.date:last-child{border-right:0}
+.date b{display:block;font-family:"Encode Sans Semi Condensed",sans-serif;font-size:21px;color:var(--purple);white-space:nowrap;line-height:1.25}
+.date span{font-size:14px;color:var(--muted);display:block;line-height:1.35}
+.main{display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,30vw,360px);gap:clamp(18px,3vw,40px);align-items:start}
+.gridwrap{overflow-x:auto;padding-bottom:8px}
+.gridwrap .grid{min-width:820px}
+.gridwrap .lane{position:sticky;left:0;z-index:2;background:var(--bg)}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px;margin-bottom:12px}
+.bar h2,.view h2{font-size:24px}
+.seg{display:flex;gap:0 18px;flex-wrap:wrap}
+.seg button{background:none;border:0;border-bottom:2px solid transparent;padding:8px 0;min-height:44px;cursor:pointer;color:var(--muted);font-weight:600}
+.seg button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--brick)}
+.grid{position:relative;display:grid;grid-template-columns:128px repeat(5,minmax(0,1fr));gap:16px 18px;margin-bottom:32px}
+.ph{padding:4px 0 24px;display:flex;flex-direction:column}
+.ph b{display:block;font-family:"Encode Sans Semi Condensed",sans-serif;font-size:15px;line-height:1.2}
+.ph span{font-size:13px;color:var(--muted)}
+.lane{font-weight:600;font-size:14px;line-height:1.3;padding:12px 10px 0 0;border-top:1px solid var(--line)}
+.slot{display:flex;flex-direction:column;gap:8px;min-height:72px}
+.slot.empty{border:1px dashed var(--line);border-radius:4px}
+.cell{display:block;width:100%;flex:1 0 auto;min-height:72px;text-align:left;border:1px solid var(--line);border-radius:4px;background:var(--soft);padding:11px 12px;cursor:pointer;font-size:14px;line-height:1.38;transition:opacity .2s ease,border-color .2s ease,box-shadow .2s ease}
+.cell:hover{border-color:var(--purple)}
+.cell.launch{background:var(--fill);border-color:var(--fill);color:#fff}
+.cell .d{display:block;font-size:13px;font-weight:600;color:var(--brick);margin-top:4px}
+.cell.launch .d{color:#f6d79e}
+
+.focus .cell{opacity:.3}
+.focus .cell.rel,.focus .cell.sel{opacity:1}
+.focus .cell.dep{box-shadow:0 0 0 2px var(--olive);border-color:var(--olive)}
+.focus .cell.nxt{box-shadow:0 0 0 2px var(--brick);border-color:var(--brick)}
+.focus .cell.sel{box-shadow:0 0 0 3px var(--ink);border-color:var(--ink)}
+@keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+.flow{position:relative;margin:14px 0 6px;padding:12px 12px 10px;background:var(--soft);border-radius:6px}
+.flow .lab{font-size:13px;color:var(--muted);margin:0 0 6px}
+.flow .lab.end{margin:6px 0 0}
+.frow{display:flex;flex-direction:column;align-items:flex-start;gap:8px;position:relative;z-index:2}
+.fgap{height:18px}
+.chip{width:calc(100% - 46px);background:var(--bg);border:2px solid var(--line);border-radius:5px;padding:7px 9px;font-size:13px;line-height:1.3;text-align:left;cursor:pointer;color:var(--ink)}
+.chip:hover{text-decoration:underline}
+.chip small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.chip.in{border-color:var(--olive)}
+.chip.out{border-color:var(--brick)}
+.chip.me{border-color:var(--fill);background:var(--fill);color:#fff;font-weight:600;font-size:14px;cursor:default;padding:10px 12px}
+.chip.me:hover{text-decoration:none}
+.fnone{font-size:13px;color:var(--muted);text-align:center;padding:4px 0;margin:0}
+.fsvg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+.fsvg path.w{fill:none;stroke-width:2.5;stroke-linecap:round}
+.fsvg .in{stroke:var(--olive)}
+.fsvg .out{stroke:var(--brick)}
+.fsvg .ah-in{fill:var(--olive)}
+.fsvg .ah-out{fill:var(--brick)}
+@media (prefers-reduced-motion:no-preference){.fsvg path.w{animation:draw .5s ease-out both}}
+.rg{width:14px;height:14px;border-radius:3px;display:inline-block;background:var(--bg);border:2px solid}
+.rg.in{border-color:var(--olive)}
+.rg.out{border-color:var(--brick)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted);align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.sw{width:14px;height:14px;border-radius:3px;display:inline-block}
+.sw.l{background:var(--fill)}
+.sw.p{background:var(--soft);border:1px solid var(--muted)}
+.ln{width:24px;border-top:3px solid;display:inline-block}
+.ln.in{border-color:var(--olive)}
+.ln.out{border-color:var(--brick)}
+.legend b{color:var(--brick);font-weight:600}
+.hint{margin:0 0 22px;font-size:14px;color:var(--muted)}
+.track{height:4px;background:var(--line);border-radius:2px;margin-top:auto;position:relative;top:10px}
+.track i{position:absolute;left:0;top:0;bottom:0;background:var(--brick);border-radius:2px}
+.track em{position:absolute;top:8px;font-size:12px;font-style:normal;font-weight:600;color:var(--brick);white-space:nowrap;transform:translateX(-50%)}
+.phases{display:none}
+.phases h3{font-size:18px;margin:20px 0 6px;color:var(--purple)}
+.phases h3 span{display:block;font-family:"Source Sans 3",sans-serif;font-size:14px;font-weight:400;color:var(--muted)}
+.phases .row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;padding:5px 0;align-items:start}
+.phases .row small{font-size:13px;color:var(--muted);padding-top:9px}
+.panel{position:sticky;top:64px;border:1px solid var(--line);border-radius:6px;padding:20px;min-height:420px;max-height:calc(100vh - 80px);overflow:auto}
+.where{font-size:14px;color:var(--muted)}
+.panel h2{font-size:25px;margin:4px 0 6px;color:var(--purple)}
+.tag{font-size:14px;font-weight:600;color:var(--brick);margin:0 0 4px}
+.view .panel h3{font-size:15px;margin:14px 0 2px;color:var(--ink)}
+.panel p{margin:0;font-size:15.5px}
+.links{display:flex;flex-direction:column}
+.link{background:none;border:0;padding:5px 0;text-align:left;color:var(--purple);cursor:pointer;font-weight:600;font-size:15px;min-height:36px}
+.link:hover{text-decoration:underline}
+.link small{color:var(--muted);font-weight:400}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.btn{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 14px;min-height:44px;cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--purple)}
+.back{display:none}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px}
+.quote{border-left:4px solid var(--gold);padding:4px 0 4px 18px;margin:0 0 28px;max-width:900px}
+.quote b{display:block;font-family:"Encode Sans Semi Condensed",sans-serif;font-size:24px;color:var(--purple);line-height:1.2;margin-bottom:6px}
+.quote p{margin:0;font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 14px}
+.stat{border-top:3px solid var(--purple);padding-top:8px}
+.stat:nth-child(2){border-top-color:var(--brick)}
+.stat:nth-child(3){border-top-color:var(--olive)}
+.stat b{display:block;font-family:"Encode Sans Semi Condensed",sans-serif;font-size:clamp(28px,4vw,38px);line-height:1;color:var(--ink)}
+.stat span{font-size:14px;color:var(--muted)}
+.view h3{font-size:18px;margin:22px 0 6px;color:var(--purple)}
+.view ul{margin:4px 0 0;padding-left:20px}
+.view li{margin:3px 0}
+.callout{background:var(--fill);color:#fff;border-radius:6px;padding:14px 18px;margin-top:16px}
+.callout b{display:block;font-family:"Encode Sans Semi Condensed",sans-serif;font-size:20px;margin-bottom:4px}
+.callout p{margin:0 0 8px;font-size:15.5px;line-height:1.5}
+.callout p:last-child{margin:0;font-weight:600}
+.defs3{display:grid;gap:10px;margin-top:12px}
+.glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.gl{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px 14px;cursor:pointer;min-height:44px;transition:border-color .2s}
+.gl:hover{border-color:var(--purple)}
+.gl span{display:block;font-size:13px;color:var(--brick);font-weight:600}
+.gl b{display:block;font-family:"Encode Sans Semi Condensed",sans-serif;font-size:17px;color:var(--purple);line-height:1.2;margin:3px 0 4px}
+.gl small{display:block;font-size:14px;color:var(--muted);line-height:1.35}
+@media (max-width:980px){.glance{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.glance{grid-template-columns:minmax(0,1fr)}}
+.def.fl{background:var(--fill);color:#fff}
+.gaps{list-style:none;padding:0!important;margin:0}
+.gaps li{padding:8px 0;border-bottom:1px solid var(--line);margin:0!important}
+.gaps b{color:var(--purple)}
+.def{background:var(--soft);border-radius:6px;padding:14px 16px}
+.def h4{margin:0 0 4px;font-size:16px}
+.def p{margin:0;font-size:15.5px}
+.tools{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin:6px 0 12px}
+.search{display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--muted)}
+.search input{font-size:16px;padding:9px 12px;border:1px solid var(--muted);border-radius:4px;background:var(--bg);min-width:240px;min-height:44px}
+.count{font-size:14px;color:var(--muted);margin:0 0 6px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--muted);font-size:14px;border-bottom:2px solid var(--purple);padding:6px 10px 6px 0}
+td{border-bottom:1px solid var(--line);padding:10px 10px 10px 0;vertical-align:top}
+td.nw{white-space:nowrap}
+.cname{font-weight:600;color:var(--ink)}
+.cname small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.status{font-size:14px;white-space:nowrap}
+td a{white-space:nowrap}
+.status.on{color:var(--olive);font-weight:600}
+.note{font-size:14px;color:var(--muted);margin:10px 0 0;max-width:80ch}
+.risks{list-style:none;margin:0;padding:0}
+.risks li{padding:10px 0;border-bottom:1px solid var(--line);margin:0}
+.risks b{display:block}
+footer{padding:18px 0 28px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:640px){.main{grid-template-columns:minmax(0,1fr)}.panel{position:static;min-height:0;max-height:none}.back{display:inline-block}}
+@media (max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.gridwrap{display:none}.phases{display:block}}
+@media (max-width:600px){header > div{padding-right:0}.theme{top:20px}header{grid-template-columns:minmax(0,1fr);gap:12px}.logo{width:82px}.lede{font-size:17px}.tabs{gap:20px}.stats{grid-template-columns:minmax(0,1fr)}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:14px;border:0;padding:2px 0;white-space:normal;text-align:right}.stack td::before{content:attr(data-l);color:var(--muted);flex:none;text-align:left;font-weight:400}.stack td.first{display:block;text-align:left}.stack td.first::before{content:none}}
+@media (prefers-reduced-motion:reduce){.cell{transition:none}}
+</style>
+</head>
+<body>
+<div class="stripe" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<div class="wrap">
+  <header>
+    <img class="logo" src="yuhsd-logo.png" alt="Yuma Union High School District">
+    <button type="button" class="theme" id="themeBtn" aria-label="Switch color theme"></button>
+    <div>
+      <h1>AI Literacy and Digital Citizenship Initiative</h1>
+      <p class="lede">Our rollout plan for Semester 2 and SY 2027–28. Semester 2 gives every teacher a starting point, stands up the AI Hub and AI team, and tests our own Basic and Advanced courses. Next year, both courses open to the whole district.</p>
+      <p class="meta">Prepared by Dane Jacobson for the Teaching and Learning team. Working draft, December 2026.</p>
+    </div>
+  </header>
+</div>
+
+<nav class="tabs wrap" role="tablist" aria-label="Sections">
+  <button type="button" role="tab" id="t-overview" aria-controls="overview" aria-selected="true">Overview</button>
+  <button type="button" role="tab" id="t-roadmap" aria-controls="roadmap" aria-selected="false">Roadmap</button>
+  <button type="button" role="tab" id="t-courses" aria-controls="courses" aria-selected="false">Courses</button>
+  <button type="button" role="tab" id="t-decisions" aria-controls="decisions" aria-selected="false">Decisions and risks</button>
+</nav>
+
+<div class="wrap">
+  <section class="view" id="overview" role="tabpanel" aria-labelledby="t-overview">
+    <div class="quote">
+      <b>AI is a skill, and it starts with teachers.</b>
+      <p>Educators build it through practice on real work, and students learn it from the adults who model it. In the 2000s, schools taught digital literacy and citizenship through one-off lessons, and it didn't stick. We will not repeat that. This time, we build the skill, the structure, and the support to make it last.</p>
+    </div>
+
+    <h2>The rollout at a glance</h2>
+    <p class="note" style="margin:4px 0 12px">Select any item to see it on the roadmap.</p>
+    <div class="glance" id="glance"></div>
+
+    <div class="two" style="margin-top:30px">
+      <div>
+        <h2>The need</h2>
+        <div class="stats">
+          <div class="stat"><b>407</b><span>staff surveyed last year</span></div>
+          <div class="stat"><b>60%</b><span>use AI weekly or daily</span></div>
+          <div class="stat"><b>33%</b><span>feel confident guiding students</span></div>
+        </div>
+        <ul class="gaps">
+          <li><b>Classrooms.</b> Observers and students are flagging AI slop in lesson plans, assignments, and materials.</li>
+          <li><b>Safety.</b> Without clear rules, well-meaning staff can put student data at risk, including under FERPA and vendor age limits (often 18 and older).</li>
+        </ul>
+        <div class="callout"><b>AI is more than a tool.</b><p>Using AI well takes judgment, which runs deeper than learning new software. Without that skill, it puts student data at risk and spreads slop. With it, AI is one of the most important future-ready skills for students and teachers.</p><p>Our district has great players, and it needs structure.</p></div>
+      </div>
+      <div>
+        <h2>What we mean</h2>
+        <div class="defs3">
+          <div class="def"><h4>AI literacy</h4><p>Knowing what AI is, how it works at a basic level, where it helps and where it falls short, and how to use it safely and ethically. This is where every staff member starts, through the certificate courses.</p></div>
+          <div class="def fl"><h4>AI fluency</h4><p>Skill applying AI to real work through four competencies: delegation (what to hand off), description (how to ask), discernment (how to judge the output), and diligence (owning the result). This is the goal, built through practice and our Basic and Advanced courses.</p></div>
+          <div class="def"><h4>Digital citizenship</h4><p>Being a safe, responsible, and respectful digital user: protecting privacy, managing a digital footprint, communicating with care, balancing screen time, and judging what is true online. AI literacy now drives much of it, from spotting deepfakes and scams to working and building with AI responsibly.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="two" style="margin-top:26px">
+      <div>
+        <h3>Students should be able to</h3>
+        <ul>
+          <li>Know when AI use is permitted and why</li>
+          <li>Start with their own ideas</li>
+          <li>Evaluate and improve AI output</li>
+          <li>Recognize AI-generated media</li>
+          <li>Explain what AI contributed to their work</li>
+        </ul>
+      </div>
+      <div>
+        <h3>We'll know it's working when we see</h3>
+        <ul>
+          <li>Course completion by site, reported monthly</li>
+          <li>Course surveys and Basic and Advanced pilot findings</li>
+          <li>Needs Assessment gains from wave 1 to waves 2 and 3</li>
+          <li>An AI SOP in as many courses as possible</li>
+          <li>Fewer concerns about AI slop from observers and students</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="roadmap" role="tabpanel" aria-labelledby="t-roadmap" hidden>
+    <div class="dates" id="dates" aria-label="Key dates"></div>
+    <div class="main">
+      <div>
+        <div class="bar">
+          <h2>Roadmap</h2>
+          <div class="legend" aria-label="Legend"><span><i class="sw l"></i>Launch</span><span><i class="sw p"></i>Planned work</span><span><b>Feb 12</b>Fixed date</span><span><i class="rg in"></i>Builds on</span><span><i class="rg out"></i>Leads to</span></div>
+        </div>
+        <p class="hint">Click any item to see what it builds on and what it leads to. The panel maps the chain. Click an empty space or press Esc to clear.</p>
+        <div class="gridwrap"><div class="grid" id="grid"></div></div>
+        <div class="phases" id="phases"></div>
+      </div>
+      <aside class="panel" id="panel" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section class="view" id="courses" role="tabpanel" aria-labelledby="t-courses" hidden>
+    <h2>Course library</h2>
+    <p class="note" style="margin-top:6px">Every course is free. Staff take one AI literacy course and one digital citizenship course this semester. "On the S2 menu" marks the launch list; the rest are added for review and rating, and we will trim the list as staff vet them. Tool-specific courses count only once that tool is on the approved tools list.</p>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Focus" id="cf"></div>
+      <label class="search" for="cq">Search courses<input id="cq" type="search" placeholder="Provider, topic, or course name" autocomplete="off"></label>
+    </div>
+    <p class="count" id="ccount"></p>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Course</th><th>Focus</th><th>Length</th><th>Certificate</th><th>Cost</th><th>Status</th><th>Link</th></tr></thead>
+        <tbody id="ctab"></tbody>
+      </table>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:14px">
+      <button type="button" class="btn" id="copyLinks">Copy shown links</button>
+      <span class="note" id="copyMsg" style="margin:0" aria-live="polite"></span>
+    </div>
+    <p class="note">Links checked December 2026. "To be confirmed" means the course page does not state a certificate; check before counting it for hours.</p>
+  </section>
+
+  <section class="view" id="decisions" role="tabpanel" aria-labelledby="t-decisions" hidden>
+    <div class="two">
+      <div>
+        <h2>Decisions needed</h2>
+        <div class="scroll" style="margin-top:10px">
+          <table class="stack">
+            <thead><tr><th>Decision</th><th>Who decides</th><th>By when</th></tr></thead>
+            <tbody id="dec"></tbody>
+          </table>
+        </div>
+        <h3>Support needed from the team</h3>
+        <ul>
+          <li>A full team commitment to technological leadership, with dedicated time for this work</li>
+          <li>A launch communication from district leadership</li>
+          <li>Time at the February 12 in-service</li>
+          <li>Regular meeting time with IT, beginning in spring</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Risks to watch</h2>
+        <ul class="risks" id="risks" style="margin-top:6px"></ul>
+        <h3>If Semester 2 slips</h3>
+        <p>If the January launch is delayed, the February 12 in-service becomes the launch and the timeline shifts by one month. A full SY 2027–28 launch still needs Guidance v2, an approved tools list and vetting process, pilot findings by May, and summer build time for the Hub and both courses.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap"><footer>Dane Jacobson, Educational Technology Coach and District AI Lead. djacobson@yumaunion.org</footer></div>
+<div class="stripe" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+<script>
+{
+const phases=[
+ {id:'dec',name:'Now',sub:'December 2026'},
+ {id:'s2a',name:'Semester 2 launch',sub:'January to February'},
+ {id:'s2b',name:'Mid Semester 2',sub:'March to May'},
+ {id:'sum',name:'Summer',sub:'June to July 2027'},
+ {id:'nxt',name:'Next school year',sub:'SY 2027–28'}];
+const lanes=[
+ {id:'learn',name:'Staff learning'},
+ {id:'hub',name:'AI Hub and Commons'},
+ {id:'data',name:'Guidance and data'},
+ {id:'people',name:'People'},
+ {id:'safe',name:'Safety and IT'},
+ {id:'comm',name:'Community'},
+ {id:'part',name:'Partnerships'}];
+const items=[
+ {id:'course-menu',lane:'learn',ph:'dec',t:'Finalize course menu, start building Basic and Advanced',
+  what:'Lock the certificate course menu with verified links and certificate status. Outline the YUHSD Basic and Advanced courses so both can be built over the winter.',
+  why:'The menu is what staff see on January 11. Basic and Advanced need the full winter to be ready for a spring pilot.',
+  who:'Dane and the EdTech team',done:'Menu final by December 18. Basic and Advanced outlines reviewed with Bibi.',deps:[]},
+ {id:'courses-launch',lane:'learn',ph:'s2a',launch:1,date:'Jan 11',t:'Certificate courses launch',
+  what:'All instructional staff choose one AI literacy course and one digital citizenship course from the menu. Courses are online and self-paced and end in a certificate. Completion is logged through a short form.',
+  why:'This gives every teacher a shared starting point right away and meets the district expectation for foundational training. It is the first staff experience of the rollout.',
+  who:'EdTech team. District leadership sends the launch communication.',done:'Start Here page live on January 11, with completion reported monthly by site.',deps:['course-menu','start-here']},
+ {id:'basic-advanced-ready',lane:'learn',ph:'s2a',t:'Basic and Advanced finished',
+  what:'Both YUHSD courses are completed together. Basic covers skilled everyday use: the state 3ssential, data guardrails, the AI Thinking Model, and planning, shaping, and reading AI output. Advanced covers building with AI, including custom tools and workflows and the FERPA and age rules that builders follow.',
+  why:'Both have to be ready at the same time so they can be piloted side by side and launched together next year.',
+  who:'Dane',done:'Both courses pilot-ready by the end of February.',deps:['course-menu']},
+ {id:'pilot',lane:'learn',ph:'s2b',launch:1,t:'Basic and Advanced pilot',
+  what:'A small group of teachers tests the Basic and Advanced courses, with feedback collected at set points and at the end. Pilot teachers may also weigh in on the certificate course menu. The focus is on what works and what doesn\'t. Full completion is not the goal.',
+  why:'Spring testing shortens the window, so the pilot is built around feedback. Findings drive the summer revisions.',
+  who:'Dane and Bibi',done:'Pilot findings documented by the end of May.',deps:['basic-advanced-ready','recruit']},
+ {id:'revise',lane:'learn',ph:'sum',t:'Revise and restructure for next year',
+  what:'Dane revises Basic and Advanced from pilot findings and restructures the Hub, the Commons modules, and the course menu for SY 2027–28.',
+  why:'The district launch should reflect what actually worked with YUHSD teachers.',
+  who:'Dane',done:'Courses, Hub, and Commons ready before teachers return in August.',deps:['pilot']},
+ {id:'ba-launch',lane:'learn',ph:'nxt',launch:1,t:'Basic and Advanced launch districtwide together',
+  what:'Both courses open to all staff at the same time from the AI Hub, where each teacher\'s progress and completion are logged. They may work much like Agua Fria\'s Builder\'s Permit: a YUHSD permit where finishing Basic or Advanced unlocks a matching level of access to AI tools and features.',
+  why:'This moves the district from introductory courses to skill built on real work, with a level that means something.',
+  who:'Dane and the EdTech team',done:'Both courses live at the start of SY 2027–28.',deps:['revise','hub-v2']},
+ {id:'start-here',lane:'hub',ph:'dec',t:'Start Here page, Hub build begins',
+  what:'A simple Start Here page links the certificate courses and the completion form. Work begins on the AI Hub: its own site, separate from Canvas, with Google sign-in and real teacher accounts.',
+  why:'The January launch never has to wait on the Hub.',
+  who:'Dane',done:'Start Here page ready by December 18.',deps:[]},
+ {id:'hub-v1',lane:'hub',ph:'s2a',launch:1,t:'Hub v1 goes live when ready',
+  what:'Staff sign in with their district Google accounts. Version 1 holds the tools list (with data privacy agreement status and age requirements), a suggest-a-tool form, a resource library, a starter prompt library, the YUHSD AI Guidance, and rollout reports. Each teacher account logs activity such as tool requests and course completions.',
+  why:'One signed-in home for what is approved, how to use it well, the rules, and the results.',
+  who:'Dane builds and runs it. The tools list comes from the CTO, Bibi, and Dane. IT reviews sign-in and how teacher data is stored.',done:'Live during Semester 2. Until then, courses stay on the Start Here page.',deps:['start-here','tools-signoff']},
+ {id:'hub-grow',lane:'hub',ph:'s2b',t:'Courses move into the Hub, AI team can contribute',
+  what:'Certificate courses move from the Start Here page into the Hub. AI team members can contribute resources and prompts to the library if they choose.',
+  why:'The Hub grows from real classroom use, not just one person\'s view.',
+  who:'Dane runs the Hub. AI team contributions are optional.',done:'Courses in the Hub and the prompt library growing each month.',deps:['hub-v1','ai-team']},
+ {id:'hub-v2',lane:'hub',ph:'sum',t:'Hub v2 and Canvas Commons modules',
+  what:'Hub v2 hosts Basic and Advanced, with each teacher\'s progress and completion logged to their account. Canvas Commons modules on AI literacy and digital citizenship are built from tested classroom materials: pick-and-choose content teachers can load into their own courses for staff or students. Each module includes the default AI SOP, ready to import.',
+  why:'Every module comes from YUHSD teachers and has been used with real students. That avoids the one-off, prepackaged lessons this plan is meant to replace.',
+  who:'Dane, with optional AI team contributions',done:'Hub v2 and Commons modules ready for August.',deps:['hub-grow','revise']},
+ {id:'commons-live',lane:'hub',ph:'nxt',t:'Commons live in August, tools list kept current',
+  what:'Commons modules are published for all teachers, with the goal of an AI SOP in as many courses as possible. The tools list updates as IT vets new requests.',
+  why:'Keeps the Hub a trusted, current reference.',
+  who:'Dane, with IT for tools list updates',done:'Modules published in August, with tools list reviews on a set schedule.',deps:['hub-v2']},
+ {id:'guidance-draft',lane:'data',ph:'dec',t:'Draft Guidance v2 and survey instruments',
+  what:'Update the YUHSD AI guidance with a common way to label student AI use on assignments, academic integrity steps that do not rely on AI detectors, data guardrails, and a default AI SOP that teachers can post in their courses. Draft the staff Needs Assessment wave 2 and the student and parent surveys.',
+  why:'This puts the state 3ssential system for communicating AI use in place. Teachers need it on day one.',
+  who:'Dane',done:'Drafts to the T/L team before winter break.',deps:[]},
+ {id:'guidance-release',lane:'data',ph:'s2a',launch:1,t:'Guidance v2 released, Needs Assessment wave 2',
+  what:'Guidance v2 goes to all staff and lives on the AI Hub, with the default course AI SOP ready to post. The teacher Needs Assessment goes out again, either in January or during the February 12 in-service, and is compared with wave 1 (407 staff: 60% used AI weekly or daily, and 33% felt confident guiding students).',
+  why:'Wave 2 shows how much has changed since last year, before most staff finish the courses.',
+  who:'Dane. The T/L team approves the release.',done:'Guidance published in January. Needs Assessment closed by the end of February.',deps:['guidance-draft']},
+ {id:'surveys',lane:'data',ph:'s2b',t:'Student and parent surveys, pilot feedback',
+  what:'Students and parents are surveyed on AI use, concerns, and expectations. Pilot feedback is collected at set points.',
+  why:'Adds student and family voice to the staff data and brings the community in.',
+  who:'Dane, Bibi, and site leaders',done:'Surveys closed by early May.',deps:['guidance-draft']},
+ {id:'report',lane:'data',ph:'sum',t:'Findings report',
+  what:'One report combining wave 2, the student and parent surveys, course completion, and pilot findings, with a recommendation for SY 2027–28. It is posted on the AI Hub.',
+  why:'One place for the T/L team to see results and decide next steps.',
+  who:'Dane',done:'Shared with the T/L team in July.',deps:['guidance-release','surveys','pilot']},
+ {id:'wave3',lane:'data',ph:'nxt',t:'Wave 3 and annual surveys',
+  what:'The staff Needs Assessment runs a third time, alongside annual student and parent surveys.',
+  why:'Wave 3 measures the impact of the Semester 2 work, including confidence guiding students.',
+  who:'Dane',done:'Results reported each year.',deps:['report']},
+ {id:'recruit',lane:'people',ph:'s2a',date:'Feb 12',t:'Select pilot group, recruit AI team',
+  what:'Dane and Bibi select the small pilot group for Basic and Advanced. The AI team is open to one to three teachers per campus, mixing confident users with newer or skeptical teachers, plus interested students those teachers bring in. Principals share the call for volunteers, with a pitch at the all-district in-service.',
+  why:'A mix of experience makes the team credible on every campus.',
+  who:'Dane and Bibi. Principals help spread the word.',done:'Pilot group set and the first AI team members, teachers and students, confirmed by early March.',deps:[]},
+ {id:'ai-team',lane:'people',ph:'s2b',launch:1,t:'AI team launches with teachers and students',
+  what:'A volunteer community of teachers and students that mostly talks online and meets now and then to share resources, ideas, and what AI looks like from both sides of the classroom. It is open to anyone willing to take part, with no pay and no required work. Teachers can add to the Hub, and student members give a direct student voice on AI use.',
+  why:'Students see AI use, and AI slop, every day. Hearing from them early shapes the guidance and courses, and it grows into student AI groups next year.',
+  who:'Dane and Bibi select members. Teacher members bring in students and lead locally. Student members take part through district-approved spaces.',done:'Team meeting regularly by May, with student members on participating campuses.',deps:['recruit']},
+ {id:'student-groups',lane:'people',ph:'nxt',launch:1,t:'Campus ambassadors and student AI groups',
+  what:'AI team members act as campus ambassadors. Student members from this spring help start student AI groups on their campuses.',
+  why:'Brings student voice into the work and grows leadership beyond staff.',
+  who:'AI team and site leaders',done:'At least one student group active per participating campus.',deps:['ai-team']},
+ {id:'tools-signoff',lane:'safe',ph:'dec',t:'Starting tools list signed off',
+  what:'The starting list covers tools the district already licenses or allows, with data privacy agreement status and age requirements noted.',
+  why:'The tools list ships with Hub v1, and staff need a clear list to avoid FERPA and age-limit risks.',
+  who:'CTO, Bibi, and Dane',done:'Approved list ready before Hub v1 launches.',deps:[]},
+ {id:'media',lane:'safe',ph:'s2a',t:'AI media guideline with Communications',
+  what:'A one-page standard for AI-generated images and graphics: disclosure, brand rules, and review before posting.',
+  why:'AI-made graphics need the same quality and brand standards as everything else the district puts out.',
+  who:'Dane, Bibi, and Communications',done:'Guideline published in February.',deps:[]},
+ {id:'it-phase',lane:'safe',ph:'s2b',launch:1,t:'IT phase: vet suggested tools, set builder rules',
+  what:'Standing AI and IT meetings begin. Tools suggested through the Hub are vetted, and rules are set for staff-built tools (Apps Script, Google AI Studio, agents). IT also reviews how the AI Hub stores teacher account data.',
+  why:'Student data comes first. Our innovators need clear rules so they can build safely.',
+  who:'CTO and IT, with EdTech',done:'Meetings on the calendar and builder rules drafted by May.',deps:['hub-v1']},
+ {id:'vetting',lane:'safe',ph:'sum',t:'Vetting process for AI and coding tools finalized',
+  what:'A repeatable process for requests to use AI tools and coding tools, such as app builders, Apps Script projects, AI Studio, and browser extensions: privacy review, data privacy agreement, age check, and a decision posted to the Hub.',
+  why:'Keeps the tools list current and gives builders a clear path to yes.',
+  who:'CTO and IT, with Bibi and Dane',done:'Process documented before August.',deps:['it-phase']},
+ {id:'permit-plan',lane:'safe',ph:'sum',t:'Plan permit access levels with IT',
+  what:'IT and EdTech work out how a Builder\'s Permit-style system would run here: which tools and features sit at the basic and advanced levels, how staff accounts are grouped, and how finishing a course turns on access.',
+  why:'The permit only works if the access behind it is real. IT owns the accounts, settings, and data protections that make it possible.',
+  who:'CTO and IT, with Dane and the T/L team',done:'Access levels and the setup plan approved before August.',deps:['it-phase','revise']},
+ {id:'tiers',lane:'safe',ph:'nxt',launch:1,t:'Permit access levels go live with Basic and Advanced',
+  what:'Completion records in the AI Hub feed the access levels. Staff who finish Basic or Advanced get the matching level of access to AI tools and features, set up and managed by IT.',
+  why:'Access follows skill, and the courses gain real purpose.',
+  who:'CTO and IT, with Dane and the T/L team',done:'Levels active when the courses launch.',deps:['vetting','permit-plan','ba-launch']},
+ {id:'parent-academy',lane:'comm',ph:'s2b',t:'Parent Academy AI session',
+  what:'An AI session through the district\'s existing Parent Academy, paired with the parent survey.',
+  why:'The easiest entry point for families, on a channel parents already use.',
+  who:'Dane and Bibi',done:'Session held and recorded by May.',deps:[]},
+ {id:'parent-nights',lane:'comm',ph:'nxt',t:'Parent nights and student showcase',
+  what:'Campus parent nights on AI, plus a showcase of student AI work led by the student AI groups.',
+  why:'Builds community trust and shows students using AI with skill.',
+  who:'Site leaders and the AI team',done:'At least one event each semester.',deps:['parent-academy','student-groups']},
+ {id:'summit',lane:'part',ph:'s2a',date:'Feb 24',t:'AI Summit talk, partnership conversation',
+  what:'Dane presents at Agua Fria\'s AI Summit and meets with Luke Allpress and Drew Olsson about partnership ideas for next year.',
+  why:'Agua Fria\'s staff-first model and Builder\'s Permit shape this plan. Concrete asks make a yes easier.',
+  who:'Dane',done:'Partnership ideas captured for summer planning.',deps:[]},
+ {id:'awc',lane:'part',ph:'sum',t:'Reach out to AWC\'s Director of Innovation',
+  what:'An introductory conversation with Arizona Western College about possible collaboration.',
+  why:'A local higher-education partner extends the work for students and families.',
+  who:'Dane',done:'Conversation held over the summer.',deps:[]},
+ {id:'partners',lane:'part',ph:'nxt',launch:1,t:'AWC and Agua Fria collaborations',
+  what:'Formal collaborations shaped by the Summit and summer conversations.',
+  why:'Shares what works across districts and with higher education.',
+  who:'Dane, with T/L team approval',done:'Agreed scope in place during SY 2027–28.',deps:['summit','awc']}
+];
+const keyDates=[['Dec 18','Course menu and Start Here page final'],['Jan 11','Semester 2 begins, certificate courses launch'],['Feb 12','All-district in-service: AI team pitch, possible Needs Assessment'],['Feb 24','Agua Fria AI Summit'],['Mid March','AI team launches, course pilot begins'],['May 27','Last day of school']];
+const decisions=[['Starting tools list','CTO, Bibi, and Dane','Dec 18'],['Required or optional course participation','T/L team','Dec 18'],['Credit toward 301 or recertification hours','HR','Jan 8'],['Release of Guidance v2','T/L team','January'],['AI media guideline','Dane, Bibi, and Communications','February'],['Standing AI and IT meeting','CTO','March'],['Permit-style access levels and infrastructure for SY 2027–28','CTO and IT, with the T/L team','Summer 2027']];
+const risks=[['Capacity','The plan runs on Dane and two coaches alongside their current work.'],['Course build time','Basic and Advanced must both be finished by the end of February, with winter break in between.'],['Spring testing','Testing season narrows the pilot window and limits teacher time.'],['IT bandwidth','Tool vetting and builder rules depend on IT availability.']];
+const glance=[['Jan 11','Certificate courses','One AI literacy and one digital citizenship course for all staff','courses-launch'],['January','Guidance v2 and AI SOP','Shared rules for AI use, with a default SOP for every course','guidance-release'],['Semester 2','AI Hub','Google sign-in home for tools, prompts, courses, guidance, and reports','hub-v1'],['Spring','Basic and Advanced pilot','Our own courses, tested with a small group','pilot'],['Mid Semester 2','AI team','Volunteer teachers and students from every campus','ai-team'],['Spring','Surveys','Staff, students, and parents','surveys'],['Spring','Rules for AI and coding tools','Media guideline, tool vetting, and builder rules with IT','it-phase'],['SY 2027–28','Basic and Advanced districtwide','Permit-style access and Canvas Commons modules','ba-launch']];
+const MENU='On the S2 menu',REV='Added for review';
+const courses=[
+ ['AI Fluency for pK-12 Educators','Anthropic','AI literacy','About 4 hours','Yes','https://anthropic.skilljar.com/ai-fluency-for-pk12-educators',MENU,'Recommended default. Built with Teach For America and uses the same 4D model as our Framework.','Free'],
+ ['AI Fluency: Framework & Foundations','Anthropic','AI literacy','3 to 4 hours','Yes','https://anthropic.skilljar.com/ai-fluency-framework-foundations',MENU,'','Free'],
+ ['AI Fluency for Educators','Anthropic','AI literacy','About 3 hours','Yes','https://anthropic.skilljar.com/ai-fluency-for-educators',MENU,'Applies AI Fluency to course design, materials, and assignments.','Free'],
+ ['AI Capabilities and Limitations','Anthropic','AI literacy','Self-paced','Yes','https://anthropic.skilljar.com/ai-capabilities-and-limitations',MENU,'An introduction to how AI works.','Free'],
+ ['AI Fluency for Students','Anthropic','AI literacy','Self-paced','Yes','https://anthropic.skilljar.com/ai-fluency-for-students',MENU,'Built for students. Useful for seeing the student side.','Free'],
+ ['Generative AI for Educators with Gemini','Google','AI literacy','About 2 hours','Yes','https://grow.google/ai-for-educators/',MENU,'','Free'],
+ ['AI Basics for K-12 Teachers','Common Sense','AI literacy','Self-paced','Yes','https://www.commonsense.org/education/training/ai-basics-for-k-12-teachers',MENU,'Good for beginners.','Free'],
+ ['AI in the Classroom','Canva','AI literacy','About 1 hour, 8 lessons','Yes','https://www.canva.com/design-school/courses/ai-in-the-classroom',MENU,'','Free'],
+ ['AI 101 for Educators','Code.org','AI literacy','5 parts, about 1 hour each','Yes','https://code.org/professional-learning/artificial-intelligence-101',MENU,'The most in depth of the general courses.','Free'],
+ ['An Essential Guide to AI for Educators','AI for Education','AI literacy','About 2 hours','Yes','https://www.aiforeducation.io/ai-course',MENU,'Uses ChatGPT for its examples.','Free'],
+ ['Educator Mindsets for the AI Era','Common Sense','AI literacy','About 30 minutes','To be confirmed','https://www.commonsense.org/education/training/educator-mindsets-for-the-ai-era',REV,'A short starting point.','Free'],
+ ['AI Essentials 2026','Canva','AI literacy','About 1 hour, 6 lessons','Yes','https://www.canva.com/design-school/courses/ai-essentials',REV,'Prompting and refining work with Canva AI.','Free'],
+ ['AI skills for students','Canva','AI literacy','About 90 minutes, 7 lessons','Yes','https://www.canva.com/design-school/courses/ai-skills-for-students-course',REV,'Built for students. Useful for seeing the student side.','Free'],
+ ['How AI Works video series','Code.org','AI literacy','Short videos','Not applicable','https://code.org/ai/how-ai-works',REV,'Videos teachers can also use with students.','Free'],
+ ['Understanding AI for Educators','Raspberry Pi Foundation with Google DeepMind','AI literacy','About 3 weeks, self-paced','To be confirmed','https://training-hub.raspberrypi.org/en/courses/teach-teens-computing-understanding-ai-for-educators',REV,'Strong on how AI tools work and how they affect learning.','Free'],
+ ['AI in Education: Teaching AI Concepts','Raspberry Pi Foundation','AI literacy','2 to 4 hours','Yes','https://training-hub.raspberrypi.org/en/courses/teaching-about-ai',REV,'Teaching AI concepts and problem-solving with AI.','Free'],
+ ['Elements of AI','University of Helsinki and MinnaLearn','AI literacy','6 chapters, self-paced','Yes','https://www.elementsofai.com/',REV,'Not education-specific. A well-regarded plain-language intro to how AI works.','Free'],
+ ['Day of AI curriculum and teacher training','MIT RAISE','AI literacy','Training videos or live session','Yes, for the training','https://dayofai.org/professional-learning/',REV,'Free AI literacy lessons for grades 3 to 12 with optional teacher training.','Free'],
+ ['Claude 101','Anthropic','Tool-specific','Self-paced','Yes','https://anthropic.skilljar.com/claude-101',MENU,'Only if Claude is approved. Everyday use, projects, artifacts, and skills.','Free'],
+ ['ChatGPT Foundations for K-12 Educators','Common Sense with OpenAI','Tool-specific','About 1 hour','Yes','https://www.commonsense.org/education/training/chatgpt-k12-foundations',MENU,'Only if ChatGPT is approved.','Free'],
+ ['Advanced ChatGPT for K-12','Common Sense','Tool-specific','Self-paced','To be confirmed','https://www.commonsense.org/education/training/advanced-chatgpt-for-k-12',MENU,'Only if ChatGPT is approved.','Free'],
+ ['ChatGPT Foundations for Teachers','OpenAI Academy','Tool-specific','Self-paced','Not mentioned','https://academy.openai.com/public/resources/chatgpt-foundations-for-teachers',MENU,'Only if ChatGPT is approved.','Free'],
+ ['Teacher essentials','Canva','Tool-specific','Self-paced','Yes','https://www.canva.com/design-school/courses/teacher-essentials',REV,'Canva basics for the classroom.','Free'],
+ ['Engage students with Canva','Canva','Tool-specific','About 2.5 hours, 9 lessons','Yes','https://www.canva.com/design-school/courses/engaging-students-with-canva',REV,'Collaborative projects, student video, and AI activities.','Free'],
+ ['Teaching Digital Literacy and Well-Being','Common Sense','Digital citizenship','Self-paced','To be confirmed','https://www.commonsense.org/education/training/teaching-digital-literacy-and-well-being',MENU,'Prepares teachers to use the free K-12 lessons.','Free'],
+ ['AI & Student Well-Being','Common Sense','Digital citizenship','Self-paced','To be confirmed','https://www.commonsense.org/education/training/ai-student-well-being',MENU,'Where AI literacy and digital citizenship meet.','Free'],
+ ['Training Course: Teaching Digital Citizenship','Common Sense','Digital citizenship','About 1 hour','Completion confirmation','https://www.commonsense.org/education/events/training-course-teaching-digital-citizenship',REV,'Six core concepts of digital citizenship.','Free'],
+ ['Modeling Healthy Digital Habits','Common Sense','Digital citizenship','Self-paced','To be confirmed','https://www.commonsense.org/education/training/healthy-digital-habits',REV,'','Free'],
+ ['Be Internet Awesome for educators','Google','Digital citizenship','Self-paced','Student certificates','https://beinternetawesome.withgoogle.com/en_us/educators',REV,'Curriculum plus an AI literacy guide; younger in tone.','Free'],
+ ['AI 101 for District Leaders','Code.org','Going further','Self-paced','Yes','https://studio.code.org/courses/self-paced-pl-ai-districts-2024/units/1',REV,'For principals and district decision-makers.','Free'],
+ ['AI Foundations professional learning','Code.org','Going further','Self-paced modules','Yes','https://code.org/curriculum/artificial-intelligence-foundations',REV,'For teachers who would teach the high school AI Foundations course.','Free'],
+ ['Gemini Certified Educator','Google','Going further','Exam','Certification, valid 3 years','https://educertifications.google/',REV,'For pilot teachers and instructional leaders.','Free'],
+ ['Teaching AI Fluency','Anthropic','Going further','Self-paced','Yes','https://anthropic.skilljar.com/teaching-ai-fluency',MENU,'For teaching the 4D competencies to students and colleagues.','Free'],
+ ['AI Fluency for pK-12 Train the Trainer','Anthropic','Going further','Workshop kit','Not mentioned','https://anthropic.skilljar.com/ai-fluency-for-pk-12-train-the-trainer',MENU,'Take the pK-12 course first.','Free'],
+ ['Common Sense Recognized Educator','Common Sense','Going further','Course, lesson, family share, reflection','Badge','https://www.commonsense.org/education/recognition-educators',REV,'Recognition for teaching digital citizenship.','Free']
+];
+
+const byId=Object.fromEntries(items.map(i=>[i.id,i]));
+const lead={};items.forEach(i=>i.deps.forEach(d=>(lead[d]=lead[d]||[]).push(i.id)));
+const order=[];phases.forEach(p=>lanes.forEach(l=>items.filter(i=>i.ph===p.id&&i.lane===l.id).forEach(i=>order.push(i.id))));
+const pName=id=>phases.find(p=>p.id===id).name;
+const lName=id=>lanes.find(l=>l.id===id).name;
+const cellHTML=i=>`<button type="button" class="cell${i.launch?' launch':''}${i.date?' dated':''}" data-id="${i.id}">${i.t}${i.date?`<span class="d">${i.date}</span>`:''}</button>`;
+
+const grid=document.getElementById('grid');
+const at=(r,c)=>`style="grid-row:${r};grid-column:${c}"`;
+const now=(()=>{const n=new Date(),y=n.getFullYear(),m=n.getMonth(),d=n.getDate(),dim=new Date(y,m+1,0).getDate();
+  if(y<2026||(y===2026&&m<11))return{col:-1,f:0};
+  if(y===2026&&m===11)return{col:0,f:(d-1)/dim};
+  if(y===2027&&m<=1)return{col:1,f:(m+(d-1)/dim)/2};
+  if(y===2027&&m<=4)return{col:2,f:(m-2+(d-1)/dim)/3};
+  if(y===2027&&m<=6)return{col:3,f:(m-5+(d-1)/dim)/2};
+  if((y===2027&&m>=7)||(y===2028&&m<=4))return{col:4,f:((y===2027?m-7:m+5)+(d-1)/dim)/10};
+  return{col:5,f:0}})();
+const track=c=>{const w=c<now.col?100:c===now.col?Math.max(now.f*100,3):0,lab=c===now.col?`<em style="left:${Math.min(Math.max(w,12),88).toFixed(1)}%">Today</em>`:'';return `<div class="track" title="${c===now.col?'We are here':''}"><i style="width:${w.toFixed(1)}%"></i>${lab}</div>`};
+let g=phases.map((p,c)=>`<div class="ph" ${at(1,c+2)}><b>${p.name}</b><span>${p.sub}</span>${track(c)}</div>`).join('');
+lanes.forEach((l,r)=>{g+=`<div class="lane" ${at(r+2,1)}>${l.name}</div>`;phases.forEach((p,c)=>{const it=items.filter(i=>i.lane===l.id&&i.ph===p.id);g+=it.length?`<div class="slot" ${at(r+2,c+2)}>${it.map(cellHTML).join('')}</div>`:`<div class="slot empty" aria-hidden="true" ${at(r+2,c+2)}></div>`})});
+grid.innerHTML=g;
+document.getElementById('phases').innerHTML=phases.map(p=>`<h3>${p.name}<span>${p.sub}</span></h3>`+lanes.map(l=>items.filter(i=>i.ph===p.id&&i.lane===l.id).map(i=>`<div class="row"><small>${l.name}</small>${cellHTML(i)}</div>`).join('')).join('')).join('');
+document.getElementById('glance').innerHTML=glance.map(g=>`<button type="button" class="gl" data-open="${g[3]}"><span>${g[0]}</span><b>${g[1]}</b><small>${g[2]}</small></button>`).join('');
+document.getElementById('dates').innerHTML=keyDates.map(d=>`<div class="date"><b>${d[0]}</b><span>${d[1]}</span></div>`).join('');
+document.getElementById('dec').innerHTML=decisions.map(d=>`<tr><td class="first" data-l="Decision">${d[0]}</td><td data-l="Who">${d[1]}</td><td class="nw" data-l="By when">${d[2]}</td></tr>`).join('');
+document.getElementById('risks').innerHTML=risks.map(r=>`<li><b>${r[0]}</b>${r[1]}</li>`).join('');
+
+const panel=document.getElementById('panel');let cur=null;let pw=0;
+const pro=new ResizeObserver(()=>{if(panel.clientWidth===pw)return;pw=panel.clientWidth;drawFlow();document.querySelectorAll('.fsvg path.w').forEach(p=>p.style.animation='none')});pro.observe(panel);
+const linkList=ids=>ids&&ids.length?`<div class="links">${ids.map(x=>`<button type="button" class="link" data-go="${x}">${byId[x].t} <small>${pName(byId[x].ph)}</small></button>`).join('')}</div>`:'<p>Nothing yet.</p>';
+let focusOn=false;
+function clearFocus(){focusOn=false;document.querySelectorAll('.grid,.phases').forEach(c=>c.classList.remove('focus'))}
+const chip=(x,cls)=>`<button type="button" class="chip ${cls}" data-go="${x}">${byId[x].t}<small>${pName(byId[x].ph)}</small></button>`;
+function flowHTML(id){
+  const i=byId[id],d=i.deps,l=lead[id]||[];
+  return `<div class="flow" id="flow"><svg class="fsvg" aria-hidden="true"><defs><marker id="fa-in" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah-in" d="M1 1L9 5L1 9z"/></marker><marker id="fa-out" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah-out" d="M1 1L9 5L1 9z"/></marker></defs><g></g></svg><p class="lab">Builds on</p>${d.length?`<div class="frow">${d.map(x=>chip(x,'in')).join('')}</div>`:'<p class="fnone">A starting point. Nothing comes before it.</p>'}<div class="fgap"></div><div class="frow"><div class="chip me">${i.t}</div></div><div class="fgap"></div>${l.length?`<div class="frow">${l.map(x=>chip(x,'out')).join('')}</div>`:'<p class="fnone">The end of this chain.</p>'}<p class="lab end">Leads to</p></div>`;
+}
+function drawFlow(){
+  const f=document.getElementById('flow');if(!f||!f.offsetParent)return;
+  const g=f.querySelector('svg g');g.replaceChildren();
+  const F=f.getBoundingClientRect(),me=f.querySelector('.chip.me').getBoundingClientRect();
+  const add=(d,cls)=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.setAttribute('class','w '+cls);p.setAttribute('marker-end',`url(#fa-${cls})`);g.appendChild(p);const n=Math.ceil(p.getTotalLength());p.style.strokeDasharray=n;p.style.setProperty('--len',n)};
+  const ins=[...f.querySelectorAll('.chip.in')],outs=[...f.querySelectorAll('.chip.out')];
+  const rx=F.width-18,nr=me.right-F.left,nt=me.top-F.top,nh=me.height,yIn=nt+nh*0.32,yOut=nt+nh*0.68,r=7;
+  ins.forEach(c=>{const R=c.getBoundingClientRect(),x=R.right-F.left,y=R.top-F.top+R.height/2;add(`M${x},${y} H${rx-r} Q${rx},${y} ${rx},${y+r} V${yIn-r} Q${rx},${yIn} ${rx-r},${yIn} H${nr+5}`,'in')});
+  outs.forEach(c=>{const R=c.getBoundingClientRect(),x=R.right-F.left,y=R.top-F.top+R.height/2;add(`M${nr},${yOut} H${rx-r} Q${rx},${yOut} ${rx},${yOut+r} V${y-r} Q${rx},${y} ${rx-r},${y} H${x+5}`,'out')});
+}
+function select(id,opts){
+  const i=byId[id];if(!i)return;cur=id;opts=opts||{};
+  const deps=new Set(i.deps),nxt=new Set(lead[id]||[]);focusOn=!opts.quiet;
+  document.querySelectorAll('.grid,.phases').forEach(c=>c.classList.toggle('focus',focusOn));
+  document.querySelectorAll('.cell').forEach(c=>{const x=c.dataset.id,on=x===id;c.classList.toggle('sel',on);c.classList.toggle('dep',deps.has(x));c.classList.toggle('nxt',nxt.has(x));c.classList.toggle('rel',deps.has(x)||nxt.has(x));c.setAttribute('aria-pressed',on&&focusOn?'true':'false')});
+  const k=order.indexOf(id),prev=order[(k-1+order.length)%order.length],next=order[(k+1)%order.length];
+  panel.innerHTML=`<div class="where">${pName(i.ph)}, ${lName(i.lane)}</div><h2>${i.t}</h2>${i.launch||i.date?`<p class="tag">${[i.launch?'Launch':'',i.date||''].filter(Boolean).join(', ')}</p>`:''}${flowHTML(id)}<h3>What happens</h3><p>${i.what}</p><h3>Why it matters</h3><p>${i.why}</p><h3>Owner</h3><p>${i.who}</p><h3>Done when</h3><p>${i.done}</p><div class="nav"><button type="button" class="btn" data-go="${prev}">Previous</button><button type="button" class="btn back" data-back="1">Back to roadmap</button><button type="button" class="btn" data-go="${next}">Next</button></div>`;
+  panel.scrollTop=0;requestAnimationFrame(drawFlow);
+  if(opts.scroll&&window.innerWidth<=640)panel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.getElementById('roadmap').addEventListener('click',e=>{
+  if(e.target.closest('[data-back]')){const v=[...document.querySelectorAll('.cell.sel')].find(x=>x.offsetParent);if(v){v.scrollIntoView({behavior:'smooth',block:'center'});v.focus({preventScroll:true})}return}
+  const c=e.target.closest('.cell');if(c){select(c.dataset.id,{scroll:true});return}
+  const go=e.target.closest('[data-go]');if(go){select(go.dataset.go);return}
+  if(e.target.closest('.grid,.phases'))clearFocus();
+});
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('roadmap').hidden||e.target.closest('input'))return;
+  const k=order.indexOf(cur);
+  if(e.key==='ArrowRight'&&k>-1)select(order[(k+1)%order.length]);
+  if(e.key==='ArrowLeft'&&k>-1)select(order[(k-1+order.length)%order.length]);
+  if(e.key==='Escape')clearFocus();
+});
+
+
+const focuses=['All','AI literacy','Digital citizenship','Tool-specific','Going further'];let cfocus='All';
+const cf=document.getElementById('cf');
+cf.innerHTML=focuses.map(f=>`<button type="button" data-f="${f}" aria-pressed="${f==='All'}">${f}</button>`).join('');
+const cq=document.getElementById('cq');let shown=[];
+function drawCourses(){
+  const q=cq.value.trim().toLowerCase();
+  shown=courses.filter(c=>(cfocus==='All'||c[2]===cfocus)&&(!q||c.join(' ').toLowerCase().includes(q)));
+  document.getElementById('ccount').textContent=`${shown.length} of ${courses.length} courses`;
+  document.getElementById('ctab').innerHTML=shown.length?shown.map(c=>`<tr><td class="first" data-l="Course"><span class="cname">${c[0]}<small>${c[1]}${c[7]?'. '+c[7]:''}</small></span></td><td data-l="Focus">${c[2]}</td><td data-l="Length">${c[3]}</td><td data-l="Certificate">${c[4]}</td><td data-l="Cost">${c[8]}</td><td data-l="Status" class="status${c[6]===MENU?' on':''}">${c[6]}</td><td data-l="Link"><a href="${c[5]}" target="_blank" rel="noopener">Open course</a></td></tr>`).join(''):'<tr><td colspan="7">No courses match. Clear the search or pick another focus.</td></tr>';
+}
+cf.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;cfocus=b.dataset.f;cf.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));drawCourses()});
+cq.addEventListener('input',drawCourses);
+document.getElementById('copyLinks').addEventListener('click',async()=>{
+  const txt=shown.map(c=>`${c[0]} (${c[1]}): ${c[5]}`).join('\n'),msg=document.getElementById('copyMsg');
+  try{await navigator.clipboard.writeText(txt);msg.textContent=`Copied ${shown.length} links.`}catch(err){msg.textContent='Copy was blocked here. Select the links in the table instead.'}
+});
+drawCourses();
+
+const root=document.documentElement,themeBtn=document.getElementById('themeBtn');
+const sun='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const moon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+const mq=matchMedia('(prefers-color-scheme: dark)');
+function effectiveTheme(){const m=document.body.dataset.mode;if(m==='dark'||m==='light')return m;const t=root.dataset.theme;if(t==='dark'||t==='light')return t;return mq.matches?'dark':'light'}
+function labelTheme(){const e=effectiveTheme();themeBtn.innerHTML=e==='dark'?sun+'Light mode':moon+'Dark mode';themeBtn.setAttribute('aria-pressed',e==='dark'?'true':'false')}
+let saved=null;try{saved=localStorage.getItem('yuhsd-ai-theme-v2')}catch(err){}
+document.body.dataset.mode=(saved==='light'||saved==='dark')?saved:'dark';
+labelTheme();
+themeBtn.addEventListener('click',()=>{const t=effectiveTheme()==='dark'?'light':'dark';document.body.dataset.mode=t;try{localStorage.setItem('yuhsd-ai-theme-v2',t)}catch(err){}labelTheme();requestAnimationFrame(drawFlow)});
+new MutationObserver(labelTheme).observe(root,{attributes:true,attributeFilter:['data-theme']});
+try{mq.addEventListener('change',labelTheme)}catch(err){}
+const tabs=[...document.querySelectorAll('[role=tab]')];
+document.getElementById('glance').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;showTab('roadmap');select(b.dataset.open);document.querySelector('.tabs').scrollIntoView({behavior:'smooth',block:'start'})});
+function showTab(id){tabs.forEach(t=>{const on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on?'true':'false');document.getElementById(t.getAttribute('aria-controls')).hidden=!on});if(id==='roadmap')requestAnimationFrame(drawFlow)}
+tabs.forEach(t=>t.addEventListener('click',()=>showTab(t.getAttribute('aria-controls'))));
+document.querySelector('.tabs').addEventListener('keydown',e=>{const k=tabs.findIndex(t=>t.getAttribute('aria-selected')==='true');if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(k+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();showTab(n.getAttribute('aria-controls'))}});
+
+const h=location.hash.slice(1);
+if(['overview','roadmap','courses','decisions'].includes(h))showTab(h);
+if(byId[h]){showTab('roadmap');select(h)}else select('courses-launch',{quiet:true});
+if(h)window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
